@@ -1,4 +1,5 @@
 # pcc-logjournal
+[![Go Reference](https://pkg.go.dev/badge/github.com/mrdude/pcc-logjournal.svg)](https://pkg.go.dev/github.com/mrdude/pcc-logjournal)
 
 A library for managing `logjournal`s.
 
