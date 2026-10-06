@@ -76,7 +76,6 @@ func (jd *dir) ListFileKeys() (keys []PartitionKey, err error) {
 }
 
 // NextKeyForDate returns the next available fileKey for the given date
-// TODO test this
 func (jd *dir) NextKeyForDate(current PartitionKey) (fk PartitionKey, err error) {
 	// gather all partition keys
 	var keys []PartitionKey
@@ -90,7 +89,7 @@ func (jd *dir) NextKeyForDate(current PartitionKey) (fk PartitionKey, err error)
 	return
 }
 
-// TODO test this more
+// TODO more test cases?
 func nextKeyForDate(current PartitionKey, keys []PartitionKey) (fk PartitionKey) {
 	if len(keys) == 0 {
 		return current
@@ -102,10 +101,7 @@ func nextKeyForDate(current PartitionKey, keys []PartitionKey) (fk PartitionKey)
 
 	// find the last fileKey for this Date
 	i, found := slices.BinarySearchFunc(keys, fk, ComparePartitionKeys)
-	//if i == 0 {
-	//	fk.segment = 0
-	//	return
-	//}
+
 	if found {
 		i--
 	}

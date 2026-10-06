@@ -36,10 +36,6 @@ func StartJournal(ctx context.Context, journalDir string, gcCfg *GCConfig) (*Jou
 	// validate GC config
 	const (
 		day = 24 * time.Hour
-
-		kb = 1024
-		mb = kb * 1024
-		gb = mb * 1024
 	)
 
 	if gcCfg == nil {
@@ -97,6 +93,9 @@ func (j *Journal) gc(ctx context.Context, cfg *GCConfig) {
 		return
 	}
 
+	// iterate through each file we just deleted.
+	// for each file: if there is an indexWriter open and writing
+	// to this file, close & delete the indexWriter
 	j.writeMu.Lock()
 	defer j.writeMu.Unlock()
 
@@ -154,6 +153,7 @@ func (j *Journal) Append(entries []Entry) error {
 
 	// scan the journal entries, and append them to the correct indexWriter
 	findEndOfChunk := func(fk PartitionKey, start int) (endExclusive int) {
+		// TODO this should use binary search so we run in O(logN) time instead of O(N)
 		endExclusive = start
 		for ; endExclusive < len(entries); endExclusive++ {
 			if PartitionKeyFromTimestamp(entries[endExclusive].Ts).Date() != fk.Date() {

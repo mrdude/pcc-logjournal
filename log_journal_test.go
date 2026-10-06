@@ -12,6 +12,7 @@ import (
 func TestPartitionIO(t *testing.T) {
 	ctx := t.Context()
 
+	// logjournal expects a logger to be attached to it's context
 	logger := pcommon.MustCreateLogger()
 	ctx = pcommon.WithLoggerContextValue(ctx, logger)
 
@@ -62,6 +63,8 @@ func TestPartitionIO(t *testing.T) {
 		}
 	}
 
+	// ScanJournal doesn't return results in a deterministic order,
+	// so we need to sort them before we compare to the expected result
 	slices.SortFunc(actual, func(a, b Entry) int { return a.Ts.Compare(b.Ts) })
 
 	if !slices.EqualFunc(expected, actual, func(a, b Entry) bool {

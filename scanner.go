@@ -24,9 +24,9 @@ const (
 // Scanner scans a journal and returns all Entry's
 // within the given time span
 type Scanner struct {
-	EntryCh  <-chan Entry
-	ErrCh    <-chan error
-	NoticeCh <-chan string
+	EntryCh  <-chan Entry  // scanned entries are returned on this channel
+	ErrCh    <-chan error  // errors, if any, are returned on this channel
+	NoticeCh <-chan string // informative messages are returned on this channel
 
 	entryCh  chan<- Entry
 	errCh    chan<- error
@@ -39,6 +39,8 @@ type Scanner struct {
 	totalBytesScanned, nextScanNotice        int64
 }
 
+// ScanJournal returns all Entry's within the given time span.
+// Results are not returned in a deterministic order.
 func (j *Journal) ScanJournal(ctx context.Context, startTime, endTime time.Time) *Scanner {
 	logger := pcommon.GetLogger(ctx).Named("journal-scan")
 	ctx = pcommon.WithLoggerContextValue(ctx, logger)
@@ -179,7 +181,7 @@ func (s *Scanner) scanFile(ctx context.Context, fk PartitionKey) {
 			s.nextScanNotice = s.totalBytesScanned + (chunkSize - (s.totalBytesScanned % chunkSize))
 		}
 
-		// return the model
+		// return the entry
 		entryCh <- *entry
 	}
 }

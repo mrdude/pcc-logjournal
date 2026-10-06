@@ -13,10 +13,10 @@ const partitionFilenamePrefix = "pcc-partition-"
 // PartitionTimeGranularity is the time period represented by a single dateKey
 const PartitionTimeGranularity = 1 * time.Hour
 
-// is used to name a journal file
+// PartitionKey is used to name a journal file
 type PartitionKey struct {
 	DateKey
-	segment int64 // a segment=-1 is sorted as the last PartitionKey in a (year, yearDay)
+	segment int64 // a segment=-1 is sorted as the last PartitionKey in a (year, month, day, hour)
 }
 
 type DateKey struct {

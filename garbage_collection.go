@@ -32,7 +32,7 @@ func executeGC(ctx context.Context, dir *dir, cfg *GCConfig) ([]PartitionKey, er
 		return nil, err
 	}
 
-	// delete any filekeys that are older than 60 days
+	// delete any filekeys that are older than cfg.MaxAge
 	i, found := slices.BinarySearchFunc(filekeys, deleteBefore, ComparePartitionKeys)
 	if found {
 		// deleteBefore has a segment=-1, and those never get returned from dir.ListFileKeys()

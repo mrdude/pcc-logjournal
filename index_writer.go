@@ -4,8 +4,8 @@ import (
 	"io"
 )
 
-// indexWriter handles writing model.LogEntry's to disk,
-// where all model.LogEntry's are for the same PartitionKey.Date()
+// indexWriter handles writing Entry's to disk,
+// where all Entry's are for the same PartitionKey.Date()
 type indexWriter struct {
 	journalDir *dir
 
@@ -95,7 +95,7 @@ func (j *indexWriter) Append(entries []Entry) error {
 	}
 
 	// rotate the file if it is too big
-	const maxJournalFileSize = 1024 * 1024 * 512 // 512MB
+	const maxJournalFileSize = 512 * mb
 	if j.fd.BytesWritten() >= maxJournalFileSize {
 		j.Close()
 	}
