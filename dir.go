@@ -100,14 +100,10 @@ func nextKeyForDate(current PartitionKey, keys []PartitionKey) (fk PartitionKey)
 	fk.segment = -1 // this will make fk sort to the end of the .Date()
 
 	// find the last fileKey for this Date
-	i, found := slices.BinarySearchFunc(keys, fk, ComparePartitionKeys)
-
-	if found {
-		i--
-	}
+	i, _ := slices.BinarySearchFunc(keys, fk, ComparePartitionKeys)
 
 	// set segment
-	if keys[i].Date() == fk.Date() {
+	if i < len(keys) && keys[i].Date() == fk.Date() {
 		// there already exists a fileKey with this date
 		fk.segment = keys[i].segment + 1
 	} else {
